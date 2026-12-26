@@ -1,18 +1,19 @@
-# Environnement Python
+# Python environment
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Cache des modèles : ne jamais le committer
+# Model cache
 .cache/
 
-# Secrets et configuration locale : ne jamais les committer
+# Secrets and local configuration
 .env
 secrets/*
 !secrets/README.md
 *.key
 *_api_key.txt
 
-# Divers
+# Other local files
 .DS_Store
+/temp/

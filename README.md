@@ -1,6 +1,29 @@
 # verdict-api - Docker Module Exam / Examen du module Docker
 
-<!-- Language selection / Onglets de langue -->
+## Run with Docker Compose
+
+For a fresh checkout, copy the example configuration and replace `your-local-key` with your own key. Skip this step if the files already exist.
+
+```powershell
+Copy-Item .env.example .env
+Set-Content verdict_api_key.txt "your-local-key" -Encoding ascii
+```
+
+Start the API and Qdrant with `docker compose up -d --build`. The first start downloads the model. Check [health](http://localhost:8000/health) when `docker compose ps` shows both services as healthy.
+
+Run the integration tests with the following command. It stops the stack when the tests finish and appends the results to [reports/tests.txt](reports/tests.txt).
+
+```shell
+docker compose --profile test up --build --abort-on-container-exit --exit-code-from tests
+```
+
+If startup fails, run `docker compose ps -a` and `docker compose logs api qdrant`. Check the key file, internet access for the first download and the port in `.env`. A healthy API can still return 503 if Qdrant is offline.
+
+Use `docker compose --profile test down` to remove containers and keep the data. See [CHOICES.md](CHOICES.md) for the Docker decisions.
+
+After the tests and scan pass on `main`, GitHub Actions publishes `ghcr.io/sunragav/verdict-api:1.0.0` to [GitHub Container Registry](https://github.com/users/sunragav/packages/container/package/verdict-api).
+
+<!-- Language selection -->
 <details open>
 <summary><b>🇫🇷 Français</b> (cliquer pour replier / déplier)</summary>
 
@@ -80,8 +103,6 @@ Les dépendances nécessaires aux tests (`pytest`, `requests`) sont déclarées 
 ├── pyproject.toml          dépendances
 └── uv.lock                 versions figées, pour des builds reproductibles
 ```
-
-Aucun fichier Docker n'est fourni : les produire est l'objet de l'examen.
 
 </details>
 
@@ -164,7 +185,5 @@ Dependencies required for tests (`pytest`, `requests`) are defined under the `de
 ├── pyproject.toml          package dependencies
 └── uv.lock                 pinned dependency versions for reproducible builds
 ```
-
-No Docker files are provided: building them is the core objective of the exam.
 
 </details>
